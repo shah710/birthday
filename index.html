@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You, Maa ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fde2e4, #cddafd);
+  font-family: 'Poppins', sans-serif;
+}
+
+.card {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(16px);
+  padding: 50px 40px;
+  border-radius: 28px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 92%;
+  max-width: 450px;
+}
+
+h1 {
+  color: #e75480;
+  min-height: 140px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  font-weight: 400;
+}
+
+/* floating flowers / hearts */
+.float {
+  position: absolute;
+  bottom: -20px;
+  font-size: 22px;
+  animation: floatUp linear infinite;
+  opacity: 0.9;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-120vh) scale(1.5);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Optional background music -->
+<audio id="music" loop>
+  <source src="soft-music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1 id="text"></h1>
+</div>
+
+<script>
+/* 🌷 MESSAGE CONTENT */
+const messages = [
+  "Hello Maa 🌸",
+  "I may not always say this out loud…",
+  "But you are my strength,\nmy comfort,\nmy home ❤️",
+  "Every sacrifice you made for me,\nI carry it in my heart.",
+  "Your love is the reason\nI believe in myself.",
+  "Thank you for always being there,\nno matter what.",
+  "I am who I am\nbecause of you.",
+  "I love you more than\nwords can ever say, Maa 🤍",
+  "Always grateful.\nAlways your child. 🌷"
+];
+
+const text = document.getElementById("text");
+const music = document.getElementById("music");
+
+let index = 0;
+
+/* Start gently after page load */
+setTimeout(() => {
+  playMusic();
+  showNextMessage();
+  startFloating();
+}, 1500);
+
+/* Show messages automatically (SLOWER INTERVAL) */
+function showNextMessage() {
+  if (index >= messages.length) return;
+
+  typeText(messages[index]);
+  index++;
+
+  // ⏳ Increased interval between messages
+  setTimeout(showNextMessage, 8000); // 8 seconds
+}
+
+/* Typing animation (SLOWER & SOFTER) */
+function typeText(message) {
+  let i = 0;
+  text.textContent = "";
+
+  const typing = setInterval(() => {
+    text.textContent += message[i];
+    i++;
+    if (i >= message.length) clearInterval(typing);
+  }, 70); // slower typing
+}
+
+/* Floating flowers/hearts */
+function startFloating() {
+  setInterval(() => {
+    const el = document.createElement("div");
+    el.className = "float";
+    el.innerHTML = Math.random() > 0.5 ? "🌸" : "🤍";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (7 + Math.random() * 4) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 11000);
+  }, 600);
+}
+
+/* Soft music fade-in */
+function playMusic() {
+  if (!music) return;
+  music.volume = 0;
+  music.play().catch(() => {});
+  let v = 0;
+  const fade = setInterval(() => {
+    if (v >= 0.4) clearInterval(fade);
+    music.volume = v;
+    v += 0.02;
+  }, 180);
+}
+</script>
+
+</body>
+</html>
