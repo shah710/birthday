@@ -30,23 +30,43 @@ body {
   text-align: center;
   width: 92%;
   max-width: 460px;
+  z-index: 2;
 }
 
 h1 {
   color: #e75480;
-  min-height: 150px;
+  min-height: 160px;
   line-height: 1.5;
   white-space: pre-wrap;
   font-weight: 400;
 }
 
-/* floating flowers / hearts */
+.hint {
+  font-size: 14px;
+  color: #777;
+  margin-top: 12px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: none;
+  background: #ff7aa2;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.hidden { display: none; }
+
+/* floating flowers/hearts */
 .float {
   position: absolute;
-  bottom: -20px;
   font-size: 22px;
-  animation: floatUp linear infinite;
+  animation: floatUp linear forwards;
   opacity: 0.9;
+  pointer-events: none;
 }
 
 @keyframes floatUp {
@@ -59,19 +79,20 @@ h1 {
 </head>
 <body>
 
-<!-- Optional background music -->
+<!-- 🎶 Background music -->
 <audio id="music" loop>
-  <source src="soft-music.mp3" type="audio/mpeg">
+  <source src="amma-music.mp3" type="audio/mpeg">
 </audio>
 
 <div class="card">
-  <h1 id="text"></h1>
+  <h1 id="text">Happy Birthday Amma 🎂❤️</h1>
+  <div class="hint" id="hint">Tap anywhere to continue 🌸</div>
+  <button id="musicBtn">🔊 Music</button>
 </div>
 
 <script>
 /* 🌷 MESSAGE CONTENT */
 const messages = [
-  "Happy Birthday Amma 🎂❤️",
   "Today is special,\nbecause it celebrates YOU 🌸",
   "I may not always say this out loud…",
   "But you are my strength,\nmy comfort,\nmy home ❤️",
@@ -79,69 +100,76 @@ const messages = [
   "Your love is the reason\nI believe in myself.",
   "Thank you for always being there,\nno matter what.",
   "I am who I am\nbecause of you.",
-  "I love you more than\nwords can ever say, Amma 🤍",
-  "Always grateful.\nAlways your child. 🌷"
+  "Tap once more for one last message ❤️"
 ];
 
+const finalMessage = "I love you Ammu ❤️";
+
 const text = document.getElementById("text");
+const hint = document.getElementById("hint");
 const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
 
 let index = 0;
-
-/* Start gently after page load */
-setTimeout(() => {
-  playMusic();
-  showNextMessage();
-  startFloating();
-}, 1800);
-
-/* Show messages automatically (slow & calm) */
-function showNextMessage() {
-  if (index >= messages.length) return;
-
-  typeText(messages[index]);
-  index++;
-
-  setTimeout(showNextMessage, 8500); // ⏳ slow interval
-}
+let typing = false;
+let finished = false;
 
 /* Typing animation */
 function typeText(message) {
-  let i = 0;
+  typing = true;
   text.textContent = "";
+  let i = 0;
 
-  const typing = setInterval(() => {
+  const interval = setInterval(() => {
     text.textContent += message[i];
     i++;
-    if (i >= message.length) clearInterval(typing);
+    if (i >= message.length) {
+      clearInterval(interval);
+      typing = false;
+    }
   }, 70);
 }
 
-/* Floating flowers/hearts */
-function startFloating() {
-  setInterval(() => {
-    const el = document.createElement("div");
-    el.className = "float";
-    el.innerHTML = Math.random() > 0.5 ? "🌸" : "🤍";
-    el.style.left = Math.random() * 100 + "vw";
-    el.style.animationDuration = (7 + Math.random() * 4) + "s";
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 11000);
-  }, 650);
+/* Handle taps */
+document.body.addEventListener("click", (e) => {
+  createFlower(e.clientX, e.clientY);
+
+  if (typing) return;
+
+  if (index < messages.length) {
+    typeText(messages[index]);
+    index++;
+  } else if (!finished) {
+    hint.classList.add("hidden");
+    typeText(finalMessage);
+    finished = true;
+  }
+});
+
+/* Floating flower on tap */
+function createFlower(x, y) {
+  const el = document.createElement("div");
+  el.className = "float";
+  el.innerHTML = Math.random() > 0.5 ? "🌸" : "🤍";
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+  el.style.animationDuration = "6s";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 6000);
 }
 
-/* Soft music fade-in */
-function playMusic() {
-  if (!music) return;
-  music.volume = 0;
-  music.play().catch(() => {});
-  let v = 0;
-  const fade = setInterval(() => {
-    if (v >= 0.4) clearInterval(fade);
-    music.volume = v;
-    v += 0.02;
-  }, 180);
-}
+/* Music toggle */
+musicBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (music.paused) {
+    music.volume = 0.4;
+    music.play().catch(() => {});
+    musicBtn.textContent = "🔈 Music";
+  } else {
+    music.pause();
+    musicBtn.textContent = "🔊 Music";
+  }
+});
 </script>
 
 </body>
