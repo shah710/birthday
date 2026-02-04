@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>For You, Maa ❤️</title>
+<title>For You, Amma ❤️</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
@@ -29,12 +29,12 @@ body {
   box-shadow: 0 30px 70px rgba(0,0,0,0.2);
   text-align: center;
   width: 92%;
-  max-width: 450px;
+  max-width: 460px;
 }
 
 h1 {
   color: #e75480;
-  min-height: 140px;
+  min-height: 150px;
   line-height: 1.5;
   white-space: pre-wrap;
   font-weight: 400;
@@ -71,14 +71,15 @@ h1 {
 <script>
 /* 🌷 MESSAGE CONTENT */
 const messages = [
-  "Hello Maa 🌸",
+  "Happy Birthday Amma 🎂❤️",
+  "Today is special,\nbecause it celebrates YOU 🌸",
   "I may not always say this out loud…",
   "But you are my strength,\nmy comfort,\nmy home ❤️",
   "Every sacrifice you made for me,\nI carry it in my heart.",
   "Your love is the reason\nI believe in myself.",
   "Thank you for always being there,\nno matter what.",
   "I am who I am\nbecause of you.",
-  "I love you more than\nwords can ever say, Maa 🤍",
+  "I love you more than\nwords can ever say, Amma 🤍",
   "Always grateful.\nAlways your child. 🌷"
 ];
 
@@ -92,20 +93,19 @@ setTimeout(() => {
   playMusic();
   showNextMessage();
   startFloating();
-}, 1500);
+}, 1800);
 
-/* Show messages automatically (SLOWER INTERVAL) */
+/* Show messages automatically (slow & calm) */
 function showNextMessage() {
   if (index >= messages.length) return;
 
   typeText(messages[index]);
   index++;
 
-  // ⏳ Increased interval between messages
-  setTimeout(showNextMessage, 8000); // 8 seconds
+  setTimeout(showNextMessage, 8500); // ⏳ slow interval
 }
 
-/* Typing animation (SLOWER & SOFTER) */
+/* Typing animation */
 function typeText(message) {
   let i = 0;
   text.textContent = "";
@@ -114,7 +114,7 @@ function typeText(message) {
     text.textContent += message[i];
     i++;
     if (i >= message.length) clearInterval(typing);
-  }, 70); // slower typing
+  }, 70);
 }
 
 /* Floating flowers/hearts */
@@ -127,7 +127,7 @@ function startFloating() {
     el.style.animationDuration = (7 + Math.random() * 4) + "s";
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 11000);
-  }, 600);
+  }, 650);
 }
 
 /* Soft music fade-in */
